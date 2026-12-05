@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FashionSketch AI — Design Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark">F</span> FASHION<span class="brand-light">SKETCH</span><sup>AI</sup></a>
+  <nav><a href="#studio">Studio</a><a href="#how">How it works</a><a href="#about">About</a></nav>
+  <span class="top-note">YOUR IDEAS, ILLUSTRATED</span>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">THE DIGITAL FASHION ATELIER — 001</p>
+      <h1>Imagine it.<br><em>Sketch it.</em></h1>
+      <p class="hero-text">Turn the designs in your head into fashion illustrations. Describe a look, choose the details, and let AI bring your concept to the page.</p>
+      <a class="text-link" href="#studio">ENTER THE DESIGN STUDIO <span>↘</span></a>
+    </div>
+    <div class="hero-art">
+      <div class="art-label">FIG. 01 / CONCEPT STUDY</div>
+      <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900&auto=format&fit=crop&q=85" alt="Fashion editorial inspiration">
+      <div class="art-stamp">DESIGN<br>WITHOUT<br>LIMITS</div>
+    </div>
+  </section>
+
+  <section class="studio-section" id="studio">
+    <div class="section-heading">
+      <div><p class="eyebrow">01 — CREATE A LOOK</p><h2>The design studio<span>.</span></h2></div>
+      <p class="section-side">Start with a thought.<br>Refine every detail.</p>
+    </div>
+    <div class="studio-grid">
+      <form id="designForm" class="controls">
+        <label class="field-label" for="description">DESCRIBE YOUR DESIGN <span>REQUIRED</span></label>
+        <textarea id="description" maxlength="500" placeholder="Example: A flowing evening dress inspired by garden flowers, with a fitted waist and soft layered skirt..." required></textarea>
+        <div class="counter"><span id="charCount">0</span>/500</div>
+
+        <div class="field-grid">
+          <div class="field"><label for="category">GARMENT</label><select id="category"><option>Dress</option><option>Kurti</option><option>Saree blouse</option><option>Shirt</option><option>Jacket</option><option>Skirt</option><option>Trousers</option><option>Gown</option><option>Co-ord set</option></select></div>
+          <div class="field"><label for="style">ILLUSTRATION STYLE</label><select id="style"><option>Pencil sketch</option><option>Colored illustration</option></select></div>
+          <div class="field"><label for="fabric">FABRIC</label><select id="fabric"><option>Cotton</option><option>Silk</option><option>Denim</option><option>Linen</option><option>Chiffon</option><option>Satin</option><option>Organza</option><option>Wool</option></select></div>
+          <div class="field"><label for="sleeves">SLEEVES</label><select id="sleeves"><option>Full sleeves</option><option>Short sleeves</option><option>Sleeveless</option><option>Puff sleeves</option><option>Bell sleeves</option><option>Off shoulder</option></select></div>
+          <div class="field"><label for="neckline">NECKLINE</label><select id="neckline"><option>Round neck</option><option>V neck</option><option>Square neck</option><option>Boat neck</option><option>High neck</option><option>Sweetheart</option></select></div>
+          <div class="field"><label for="color">COLOR PALETTE</label><select id="color"><option>Black and white</option><option>Pastel pink</option><option>Earth tones</option><option>Royal blue</option><option>Emerald green</option><option>Warm neutrals</option><option>Vibrant multicolor</option></select></div>
+          <div class="field full"><label for="pattern">PATTERN / SURFACE</label><select id="pattern"><option>Plain</option><option>Floral</option><option>Geometric</option><option>Stripes</option><option>Polka dots</option><option>Traditional motifs</option><option>Abstract print</option></select></div>
+        </div>
+        <button id="generateBtn" class="generate-btn" type="submit"><span>GENERATE FASHION SKETCH</span><b>↗</b></button>
+        <p class="fine-print">AI-generated concepts are creative starting points. Review garment details before production.</p>
+      </form>
+
+      <aside class="output-panel">
+        <div class="output-top"><span>02 — YOUR CANVAS</span><span class="live-dot">● MODEL OUTPUT</span></div>
+        <div id="placeholder" class="placeholder">
+          <div class="placeholder-icon">✳</div>
+          <h3>Your next idea<br>starts here.</h3>
+          <p>Your generated fashion illustration will appear on this canvas.</p>
+          <span class="canvas-index">CANVAS 01 / EMPTY</span>
+        </div>
+        <div id="loading" class="loading hidden"><div class="loader"></div><h3>Drawing your idea...</h3><p>The model is translating your design brief into an illustration. This can take a few minutes on the first run.</p></div>
+        <div id="result" class="result hidden">
+          <img id="resultImage" alt="Generated fashion design sketch">
+          <div class="result-meta"><span id="modelInfo"></span><a id="downloadLink" download="fashion-sketch.png">DOWNLOAD IMAGE ↓</a></div>
+          <details><summary>VIEW MODEL PROMPT</summary><p id="promptText"></p></details>
+        </div>
+        <div id="errorBox" class="error-box hidden" role="alert"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="how-section" id="how">
+    <p class="eyebrow">03 — FROM THOUGHT TO THREAD</p><h2>A simple creative process.</h2>
+    <div class="steps">
+      <article><span>01</span><h3>Describe</h3><p>Write the outfit you have imagined, in your own words.</p></article>
+      <article><span>02</span><h3>Customize</h3><p>Choose garment details, fabric, silhouette inspiration and color.</p></article>
+      <article><span>03</span><h3>Generate</h3><p>The image-generation model creates a fashion illustration from your brief.</p></article>
+    </div>
+  </section>
+</main>
+<footer id="about"><span>FASHION<span class="brand-light">SKETCH</span> AI</span><span>AN EXPERIMENT IN CREATIVE MACHINE LEARNING</span><span>© 2026</span></footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
