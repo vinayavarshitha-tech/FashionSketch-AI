@@ -1,0 +1,7 @@
+Flask>=3.0,<4.0
+Pillow>=10.0
+# Install PyTorch separately using the command in SETUP.md for your computer.
+diffusers>=0.30.0
+transformers>=4.44.0
+accelerate>=0.34.0
+safetensors>=0.4.4
